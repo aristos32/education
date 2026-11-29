@@ -45,6 +45,7 @@ void shift_right(int a[], int n){
 
 }
 
+// fill one dimension array
 void fill(int arr[]){
     cout << "Insert " << N << " elements: ";
 
@@ -53,6 +54,7 @@ void fill(int arr[]){
     }
 }
 
+// print one dimension array
 void print(int arr[]){
     cout << "Shifted array: ";
 

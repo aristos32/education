@@ -14,6 +14,8 @@ void example7()
 
     // read from file and print to console
     while(!file1.eof() && !file2.eof()){
+
+        // read one line
         getline(file1, lineFile1);
         getline(file2, lineFile2);
 
