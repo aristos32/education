@@ -106,11 +106,13 @@ void easiestCourse(person data[ROWS], int &course, int &excellent)
 
     excellent = -1;
 
+    // loop through courses
     for (int j = 0; j < COURSES; j++)
     {
 
-        // count people with grade >= 8.5 in course j
         int count = 0;
+
+        // loop through people and count how many have grade >= 8.5 in course j
         for (int i = 0; i < ROWS; i++)
         {
             if (data[i].grades[j] >= 8.5)
