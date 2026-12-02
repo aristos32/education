@@ -1,0 +1,7 @@
+# depslib dependency file v1.0
+1796220942 source:c:\users\aarest05\downloads\exam\exam-2026\main.cpp
+	<iostream>
+	<fstream>
+	<string>
+	<windows.h>
+
