@@ -1,5 +1,5 @@
 #include <iostream>
-#include <fstream>>
+#include <fstream>
 #include <string>
 #include <windows.h>
 
@@ -21,13 +21,13 @@ int main()
     SetConsoleOutputCP(CP_UTF8);
 
     int target, secretCode;
-    int line, column;
+    int line = -1, column = -1;
     student students[ROWS][COLUMNS];
     ifstream scores("scores.txt");
     ifstream flags("flags.txt");
 
     // read input
-    cout << "Δώσε τον ακέραιο target: ";
+    cout << "Ξ”ΟΟƒΞµ Ο„ΞΏΞ½ Ξ±ΞΊΞ­ΟΞ±ΞΉΞΏ target: ";
     cin >> target;
 
 
@@ -53,7 +53,12 @@ int main()
     cout << "The first secret code is is:" << secretCode << endl;
 
     findBalancedCell(students, target, line, column);
-    cout << "the second code is " << students[line][column].score << " in line " << line << " and column " << column;
+    if(line != -1){
+        cout << "the second code is " << students[line][column].score << " in line " << line << " and column " << column << endl;
+    }
+    else{
+        cout << "No balanced cell found for target " << target << endl;
+    }
 
 
 
@@ -62,7 +67,7 @@ int main()
 
 void findBalancedCell(student arr[ROWS][COLUMNS], int target, int &line, int &column){
 
-    int rowSum = 0, columnSum = 0, diff = 0;
+    int rowSum, columnSum, diff;
 
     for(int i=0; i<ROWS; i++){
 
@@ -70,14 +75,18 @@ void findBalancedCell(student arr[ROWS][COLUMNS], int target, int &line, int &co
 
             if(arr[i][j].flag == 'p'){
 
-                // find rowSum
-                for(int row=0; row<COLUMNS; row++){
-                        rowSum = rowSum + arr[i][row].score;
+                // reset sums for every cell
+                rowSum = 0;
+                columnSum = 0;
+
+                // find rowSum (row i)
+                for(int c=0; c<COLUMNS; c++){
+                        rowSum = rowSum + arr[i][c].score;
                 }
 
-                // find columnSum
-                for(int column=0; column<COLUMNS; column++){
-                        columnSum = columnSum + arr[column][i].score;
+                // find columnSum (column j)
+                for(int r=0; r<ROWS; r++){
+                        columnSum = columnSum + arr[r][j].score;
                 }
 
                 // diff = rowSum -  columnSum
