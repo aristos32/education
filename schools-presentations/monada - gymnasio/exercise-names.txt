@@ -20,8 +20,38 @@
 18.word-bullets-numbering             Word – Κουκκίδες και αρίθμηση σε λίστες
 19.excel-formula-multiply             Excel – Τύπος με * (Τιμή × Πόσα), σύρσιμο τύπου, SUM (κυλικείο)
 20.powerpoint-theme-picture           PowerPoint – Θέμα σχεδίασης (Design) και εικόνα από Stock Images
+21.word-highlight                     Word – Επισήμανση με μαρκαδόρο (Text Highlight Color)
+22.word-font                          Word – Αλλαγή γραμματοσειράς (Arial, Times New Roman, Courier New)
+23.word-line-spacing                  Word – Διάστιχο 2.0 (Line Spacing)
+24.word-insert-table                  Word – Εισαγωγή πίνακα 3×4 (πρόγραμμα)
+25.word-insert-shape                  Word – Εισαγωγή σχήματος (καρδιά σε κάρτα γενεθλίων)
+26.word-wordart                       Word – WordArt (ΚΑΛΑ ΧΡΙΣΤΟΥΓΕΝΝΑ)
+27.word-copy-paste                    Word – Αντιγραφή και επικόλληση (Ctrl+C, Ctrl+V)
+28.word-find-replace                  Word – Εύρεση και αντικατάσταση (Ctrl+H)
+29.word-orientation                   Word – Προσανατολισμός σελίδας (Landscape)
+30.word-spell-check                   Word – Διόρθωση ορθογραφίας με δεξί κλικ
+31.excel-sort                         Excel – Ταξινόμηση A → Z
+32.excel-merge-center                 Excel – Συγχώνευση και στοίχιση στο κέντρο (Merge & Center)
+33.excel-fill-color                   Excel – Χρώμα γεμίσματος κελιού (φανάρι)
+34.excel-column-width                 Excel – Αυτόματο πλάτος στήλης (διπλό κλικ)
+35.excel-subtract                     Excel – Τύπος αφαίρεσης =B2-C2 (χαρτζιλίκι)
+36.excel-divide                       Excel – Τύπος διαίρεσης =B2/C2 (πίτσα)
+37.excel-line-chart                   Excel – Γράφημα γραμμής (θερμοκρασία)
+38.excel-insert-row                   Excel – Εισαγωγή γραμμής (δεξί κλικ → Insert)
+39.excel-rename-sheet                 Excel – Μετονομασία φύλλου
+40.excel-filter                       Excel – Φίλτρο (Data → Filter)
+41.powerpoint-layout                  PowerPoint – Διάταξη Two Content
+42.powerpoint-table                   PowerPoint – Εισαγωγή πίνακα
+43.powerpoint-text-box                PowerPoint – Πλαίσιο κειμένου (Text Box)
+44.powerpoint-icons                   PowerPoint – Εισαγωγή εικονιδίου (Icons)
+45.powerpoint-background              PowerPoint – Χρώμα φόντου (Format Background)
+46.powerpoint-duplicate-slide         PowerPoint – Διπλότυπη διαφάνεια (Duplicate Slide)
+47.powerpoint-reorder-slides          PowerPoint – Αλλαγή σειράς διαφανειών (σύρσιμο)
+48.powerpoint-spin                    PowerPoint – Κίνηση έμφασης Spin
+49.powerpoint-shape-fill              PowerPoint – Χρώμα σχήματος (Shape Fill)
+50.powerpoint-slide-numbers           PowerPoint – Αριθμοί διαφανειών (Slide Number)
 
 Ανά εφαρμογή:
-  Word:        1, 2, 13, 14, 15, 18
-  Excel:       3, 6, 7, 10, 11, 12, 16, 19
-  PowerPoint:  4, 5, 8, 9, 17, 20
+  Word:        1, 2, 13, 14, 15, 18, 21–30
+  Excel:       3, 6, 7, 10, 11, 12, 16, 19, 31–40
+  PowerPoint:  4, 5, 8, 9, 17, 20, 41–50
