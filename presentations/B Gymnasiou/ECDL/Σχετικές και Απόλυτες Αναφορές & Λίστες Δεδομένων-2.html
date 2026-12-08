@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Πληροφορική Β' Γυμνασίου | Υπολογιστικά Φύλλα (Excel)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Fira Code for formulas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        excel: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom animations & spreadsheet styling */
+        .cell-selected {
+            outline: 2px solid #059669;
+            outline-offset: -2px;
+            background-color: #ecfdf5 !important;
+            z-index: 10;
+        }
+        .cell-ref-primary {
+            outline: 2px dashed #2563eb;
+            outline-offset: -2px;
+            background-color: #eff6ff !important;
+        }
+        .cell-ref-secondary {
+            outline: 2px dashed #d97706;
+            outline-offset: -2px;
+            background-color: #fffbeb !important;
+        }
+        .autofill-handle {
+            width: 10px;
+            height: 10px;
+            background-color: #059669;
+            border: 1.5px solid white;
+            position: absolute;
+            bottom: -4px;
+            right: -4px;
+            cursor: crosshair;
+            z-index: 20;
+            transition: transform 0.15s ease;
+        }
+        .autofill-handle:hover {
+            transform: scale(1.4);
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+            50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+        }
+        .pulse-btn {
+            animation: pulseGlow 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-excel-200 selection:text-excel-900 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-excel-800 text-white shadow-md sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-white text-excel-800 font-extrabold w-10 h-10 rounded-xl flex items-center justify-center shadow-sm text-xl">
+                    X
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider bg-excel-700 text-excel-100 px-2 py-0.5 rounded-md">Πληροφορική Β' Γυμνασίου</span>
+                        <span class="text-xs text-excel-200 hidden md:inline">• Υπολογιστικά Φύλλα (MS Excel)</span>
+                    </div>
+                    <h1 class="text-lg sm:text-xl font-bold leading-tight mt-0.5">Αναφορές Κελιών & Λίστες Δεδομένων</h1>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="flex bg-excel-900/60 p-1 rounded-xl w-full sm:w-auto overflow-x-auto" aria-label="Ενότητες">
+                <button onclick="switchTab('references')" id="tab-references" class="tab-btn flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-excel-800 shadow-sm whitespace-nowrap">
+                    1. Αναφορές Κελιών
+                </button>
+                <button onclick="switchTab('lists')" id="tab-lists" class="tab-btn flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-sm font-semibold transition-all text-excel-100 hover:text-white whitespace-nowrap">
+                    2. Λίστες Δεδομένων
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-sm font-semibold transition-all text-excel-100 hover:text-white whitespace-nowrap flex items-center justify-center gap-1.5">
+                    3. Κουίζ
+                    <span id="quiz-badge" class="bg-excel-600 text-white text-xs px-1.5 py-0.2 rounded-full">5</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- =====================================================================
+             SECTION 1: CELL REFERENCES (ΣΧΕΤΙΚΕΣ, ΑΠΟΛΥΤΕΣ & ΜΕΙΚΤΕΣ ΑΝΑΦΟΡΕΣ)
+             ===================================================================== -->
+        <section id="section-references" class="space-y-8">
+            
+            <!-- Theory Cards -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-5 border-b border-slate-100 pb-4">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Είδη Αναφορών Κελιών (Cell References)</h2>
+                        <p class="text-slate-600 text-sm mt-1">Πώς συμπεριφέρονται οι διευθύνσεις κελιών όταν αντιγράφουμε (AutoFill) έναν τύπο σε διπλανά κελιά;</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1.5 rounded-lg self-start">
+                        <span>💡</span> Συντόμευση πληκτρολογίου: <kbd class="font-mono font-bold bg-white px-1.5 py-0.5 rounded border border-amber-300">F4</kbd>
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Relative Reference Card -->
+                    <div class="bg-blue-50/60 border border-blue-200 rounded-xl p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-100 px-2.5 py-1 rounded-md">Σχετική Αναφορά</span>
+                                <code class="font-mono font-bold text-lg text-blue-900 bg-white px-2.5 py-0.5 rounded border border-blue-200">A1</code>
+                            </div>
+                            <p class="text-xs text-slate-500 font-medium mb-2">Relative Reference</p>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Προσαρμόζεται <strong>αυτόματα</strong> ανάλογα με τη νέα θέση στην οποία αντιγράφεται ο τύπος.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-blue-200/60 text-xs text-blue-900 bg-white/80 p-2.5 rounded-lg">
+                            <strong>Παράδειγμα:</strong> Αν στο <code class="font-mono">C2</code> έχουμε <code class="font-mono font-semibold">=A2+B2</code> και το αντιγράψουμε κάτω στο <code class="font-mono">C3</code>, γίνεται <code class="font-mono font-semibold text-blue-700">=A3+B3</code>.
+                        </div>
+                    </div>
+
+                    <!-- Absolute Reference Card -->
+                    <div class="bg-excel-50/70 border border-excel-200 rounded-xl p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-excel-800 bg-excel-100 px-2.5 py-1 rounded-md">Απόλυτη Αναφορά</span>
+                                <code class="font-mono font-bold text-lg text-excel-900 bg-white px-2.5 py-0.5 rounded border border-excel-300">$A$1</code>
+                            </div>
+                            <p class="text-xs text-slate-500 font-medium mb-2">Absolute Reference</p>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Παραμένει <strong>σταθερή (κλειδωμένη)</strong> όπου κι αν αντιγραφεί ο τύπος, χάρη στο σύμβολο <code class="font-mono font-bold text-excel-700">$</code> πριν από τη στήλη και τη γραμμή.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-excel-200/60 text-xs text-excel-900 bg-white/80 p-2.5 rounded-lg">
+                            <strong>Χρήση:</strong> Όταν πολλαπλασιάζουμε πολλές τιμές με ένα σταθερό ποσοστό (π.χ. ΦΠΑ στο κελί <code class="font-mono font-semibold">$B$3</code>).
+                        </div>
+                    </div>
+
+                    <!-- Mixed Reference Card -->
+                    <div class="bg-purple-50/60 border border-purple-200 rounded-xl p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-purple-800 bg-purple-100 px-2.5 py-1 rounded-md">Μεικτή Αναφορά</span>
+                                <code class="font-mono font-bold text-base text-purple-900 bg-white px-2 py-0.5 rounded border border-purple-200">$A1 / A$1</code>
+                            </div>
+                            <p class="text-xs text-slate-500 font-medium mb-2">Mixed Reference</p>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Κλειδώνει <strong>μόνο</strong> τη στήλη (<code class="font-mono font-semibold">$A1</code>) ή <strong>μόνο</strong> τη γραμμή (<code class="font-mono font-semibold">A$1</code>), ενώ το άλλο μέρος αλλάζει ελεύθερα.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-purple-200/60 text-xs text-purple-900 bg-white/80 p-2.5 rounded-lg">
+                            <strong>Tip:</strong> Το <code class="font-mono font-bold">$</code> «παγώνει» ό,τι βρίσκεται ακριβώς στα δεξιά του!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive VAT Simulator (School Example) -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-800 text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-excel-400">Διαδραστικός Προσομοιωτής Excel</span>
+                        <h3 class="text-lg font-bold">Εφαρμογή: Υπολογισμός Φ.Π.Α. Σχολικών Ειδών</h3>
+                    </div>
+                    <!-- VAT Rate Selector -->
+                    <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-xl text-sm">
+                        <label for="vat-rate-select" class="text-slate-200 font-medium">Συντελεστής ΦΠΑ (B3):</label>
+                        <select id="vat-rate-select" onchange="updateVatRate()" class="bg-slate-900 text-excel-300 font-mono font-bold px-2.5 py-1 rounded-lg border border-slate-600 focus:outline-none focus:border-excel-400">
+                            <option value="0.19" selected>19% (Κύπρος)</option>
+                            <option value="0.15">15% (Βιβλίο Γυμνασίου)</option>
+                            <option value="0.05">5% (Μειωμένος)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="p-5 sm:p-6 space-y-5">
+                    <!-- Controls & Mode Switcher -->
+                    <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 bg-slate-100 p-4 rounded-xl border border-slate-200">
+                        <div class="space-y-1">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Βήμα 1: Επίλεξε τύπο για το κελί C6</span>
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                <button onclick="setFormulaMode('relative')" id="btn-mode-relative" class="px-3.5 py-2 rounded-lg font-mono text-sm font-semibold border transition-all flex items-center gap-2 bg-rose-50 text-rose-800 border-rose-300 ring-2 ring-rose-500/30">
+                                    <span>=B6*B3</span>
+                                    <span class="font-sans text-xs bg-rose-200/80 text-rose-900 px-1.5 py-0.5 rounded">Χωρίς $ (Λάθος)</span>
+                                </button>
+                                <button onclick="setFormulaMode('absolute')" id="btn-mode-absolute" class="px-3.5 py-2 rounded-lg font-mono text-sm font-semibold border transition-all flex items-center gap-2 bg-white text-slate-700 border-slate-300 hover:bg-excel-50">
+                                    <span>=B6*$B$3</span>
+                                    <span class="font-sans text-xs bg-excel-100 text-excel-800 px-1.5 py-0.5 rounded">Με $ (Σωστό)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Βήμα 2: Αντιγραφή τύπου προς τα κάτω</span>
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                <button onclick="runAutoFill()" id="btn-autofill" class="px-4 py-2 rounded-lg text-sm font-semibold bg-excel-600 hover:bg-excel-700 text-white shadow-sm transition-all flex items-center gap-2 pulse-btn">
+                                    <span>⬇️ Αντιγραφή Λαβής (C6 → C9)</span>
+                                </button>
+                                <button onclick="resetAutoFill()" class="px-3 py-2 rounded-lg text-sm font-medium bg-white hover:bg-slate-200 text-slate-700 border border-slate-300 transition-all">
+                                    Επαναφορά
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Excel Formula Bar -->
+                    <div class="flex items-center bg-white border border-slate-300 rounded-lg overflow-hidden shadow-inner">
+                        <div id="active-cell-name" class="bg-slate-100 border-r border-slate-300 px-3.5 py-2 font-mono font-bold text-sm text-slate-700 min-w-[64px] text-center">
+                            C6
+                        </div>
+                        <div class="px-3 py-2 border-r border-slate-200 text-slate-400 font-serif italic font-bold select-none">
+                            fx
+                        </div>
+                        <div id="formula-bar-display" class="px-3.5 py-2 font-mono text-sm sm:text-base font-semibold text-slate-900 flex-grow overflow-x-auto">
+                            =B6*B3
+                        </div>
+                    </div>
+
+                    <!-- Simulated Excel Grid -->
+                    <div class="overflow-x-auto border border-slate-300 rounded-xl shadow-sm">
+                        <table class="w-full border-collapse text-sm select-none min-w-[540px]">
+                            <thead>
+                                <tr class="bg-slate-200/80 text-slate-600 font-semibold text-xs">
+                                    <th class="border border-slate-300 w-10 py-1.5 text-center bg-slate-200"></th>
+                                    <th class="border border-slate-300 py-1.5 text-center w-1/4">A</th>
+                                    <th class="border border-slate-300 py-1.5 text-center w-1/4">B</th>
+                                    <th class="border border-slate-300 py-1.5 text-center w-1/4">C</th>
+                                    <th class="border border-slate-300 py-1.5 text-center w-1/4">D</th>
+                                </tr>
+                            </thead>
+                            <tbody id="vat-spreadsheet-body" class="bg-white">
+                                <!-- Row 1 -->
+                                <tr>
+                                    <td class="bg-slate-100 border border-slate-300 text-center text-xs font-semibold text-slate-500 py-2">1</td>
+                                    <td colspan="4" class="border border-slate-300 px-3 py-2 font-bold text-excel-900 bg-excel-50/40">ΥΠΟΛΟΓΙΣΜΟΣ ΤΙΜΩΝ ΜΕ Φ.Π.Α.</td>
+                                </tr>
+                                <!-- Row 2 -->
+                                <tr>
+                                    <td class="bg-slate-100 border border-slate-300 text-center text-xs font-semibold text-slate-500 py-2">2</td>
+                                    <td class="border border-slate-300 px-3 py-2"></td>
+                                    <td class="border border-slate-300 px-3 py-2"></td>
+                                    <td class="border border-slate-300 px-3 py-2"></td>
+                                    <td class="border border-slate-300 px-3 py-2"></td>
+                                </tr>
+                                <!-- Row 3 (VAT Cell B3) -->
+                                <tr>
+                                    <td class="bg-slate-100 border border-slate-300 text-center text-xs font-semibold text-slate-500 py-2">3</td>
+                                    <td class="border border-slate-300 px-3 py-2 font-semibold text-slate-700 bg-amber-50/50">Συντελεστής ΦΠΑ:</td>
+                                    <td id="cell-B3" onclick="inspectCell('B3')" class="border border-slate-300 px-3 py-2 font-mono font-bold text-right text-amber-900 bg-amber-100/70 cursor-pointer transition-colors">19%</td>
+                                    <td class="border border-slate-300 px-3 py-2 text-xs text-slate-400 italic">← Κελί αναφοράς ($B$3)</td>
+                                    <td class="border border-slate-300 px-3 py-2"></td>
+                                </tr>
+                                <!-- Row 4 -->
+                                <tr>
+                                    <td class="bg-slate-100 border border-slate-300 text-center text-xs font-semibold text-slate-500 py-2">4</td>
+                                    <td id="cell-A4" onclick="inspectCell('A4')" class="border border-slate-300 px-3 py-2 text-slate-400 text-xs italic cursor-pointer">(κενό κελί)</td>
+                                    <td id="cell-B4" onclick="inspectCell('B4')" class="border border-slate-300 px-3 py-2 text-slate-400 text-xs italic cursor-pointer">(κενό κελί)</td>
+                                    <td class="border border-slate-300 px-3 py-2"></td>
+                                    <td class="border border-slate-300 px-3 py-2"></td>
+                                </tr>
+                                <!-- Row 5 (Headers) -->
+                                <tr class="bg-slate-100 font-bold text-slate-800">
+                                    <td class="bg-slate-100 border border-slate-300 text-center text-xs font-semibold text-slate-500 py-2">5</td>
+                                    <td class="border border-slate-300 px-3 py-2">Είδος / Προϊόν</td>
+                                    <td id="cell-B5" onclick="inspectCell('B5')" class="border border-slate-300 px-3 py-2 text-right cursor-pointer">Αρχική Τιμή (€)</td>
+                                    <td class="border border-slate-300 px-3 py-2 text-right text-excel-800">Ποσό ΦΠΑ (€)</td>
+                                    <td class="border border-slate-300 px-3 py-2 text-right">Τελική Τιμή (€)</td>
+                                </tr>
+                                <!-- Dynamic Product Rows 6 to 9 rendered via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Dynamic Pedagogical Explanation Box -->
+                    <div id="vat-explanation-box" class="p-4 rounded-xl border text-sm leading-relaxed transition-all bg-amber-50 border-amber-200 text-amber-950">
+                        <!-- Filled dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Mini-Practice: Predict the Copied Formula -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-purple-700 bg-purple-100 px-2.5 py-0.5 rounded-md">Εξάσκηση Αντιγραφής Τύπων</span>
+                        <h3 class="text-lg font-bold text-slate-900 mt-1">Τι θα γίνει ο τύπος αν τον αντιγράψουμε;</h3>
+                    </div>
+                    <div class="text-xs font-semibold text-slate-500">
+                        Πρόκληση <span id="drill-counter" class="text-slate-900 font-bold">1</span> από <span id="drill-total">4</span>
+                    </div>
+                </div>
+
+                <div id="drill-container" class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 space-y-4">
+                    <!-- Rendered via JS -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =====================================================================
+             SECTION 2: DATA LISTS & BEST PRACTICES (ΛΙΣΤΕΣ ΔΕΔΟΜΕΝΩΝ)
+             ===================================================================== -->
+        <section id="section-lists" class="hidden space-y-8">
+            
+            <!-- 4 Core Rules -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-1">Καλές Πρακτικές στη Δημιουργία Λίστας Δεδομένων</h2>
+                <p class="text-slate-600 text-sm mb-5">Για να λειτουργούν σωστά εργαλεία όπως η <strong>Ταξινόμηση (Sort)</strong> και το <strong>Φιλτράρισμα (Filter)</strong> στο Excel, ακολουθούμε 4 βασικούς κανόνες:</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Rule 1 -->
+                    <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70 flex gap-3.5">
+                        <div class="w-8 h-8 rounded-lg bg-excel-600 text-white font-bold flex items-center justify-center shrink-0">1</div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-sm sm:text-base">Μόνο ένα είδος πληροφορίας ανά κελί</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1">Δεν γράφουμε μαζί «Όνομα και Επώνυμο» (π.χ. <em>Μαρία Παπαδοπούλου</em>) στο ίδιο κελί. Δημιουργούμε ξεχωριστή στήλη <strong>Όνομα</strong> και ξεχωριστή στήλη <strong>Επώνυμο</strong>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Rule 2 -->
+                    <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70 flex gap-3.5">
+                        <div class="w-8 h-8 rounded-lg bg-excel-600 text-white font-bold flex items-center justify-center shrink-0">2</div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-sm sm:text-base">Καμία κενή γραμμή ή στήλη ενδιάμεσα</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1">Οι εγγραφές της λίστας πρέπει να είναι συνεχόμενες. Μια κενή γραμμή «κόβει» τη λίστα στα δύο και μπερδεύει την ταξινόμηση.</p>
+                        </div>
+                    </div>
+
+                    <!-- Rule 3 -->
+                    <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70 flex gap-3.5">
+                        <div class="w-8 h-8 rounded-lg bg-excel-600 text-white font-bold flex items-center justify-center shrink-0">3</div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-sm sm:text-base">Κενή γραμμή πάνω από τα συγκεντρωτικά</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1">Αν υπολογίζουμε <strong>Άθροισμα</strong> ή <strong>Μέσο Όρο</strong> κάτω από τη λίστα, αφήνουμε τουλάχιστον μία κενή γραμμή ώστε να μην ταξινομηθεί το σύνολο μαζί με τα δεδομένα!</p>
+                        </div>
+                    </div>
+
+                    <!-- Rule 4 -->
+                    <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70 flex gap-3.5">
+                        <div class="w-8 h-8 rounded-lg bg-excel-600 text-white font-bold flex items-center justify-center shrink-0">4</div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-sm sm:text-base">Άδεια κελιά γύρω από τη λίστα</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1">Δεν γράφουμε σχόλια ή άλλους πίνακες κολλητά στα όρια της λίστας. Τα γύρω κελιά μένουν κενά για να ξεχωρίζει η λίστα καθαρά.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Lab: Spot & Fix the Mistakes -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-800 text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Εργαστήριο Διόρθωσης</span>
+                        <h3 class="text-lg font-bold">Βρες και Διόρθωσε τα 4 Λάθη της Λίστας!</h3>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="list-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-200 border border-rose-400/40">
+                            ⚠️ Λανθασμένη Λίστα (4 λάθη)
+                        </span>
+                        <button onclick="resetListLab()" class="text-xs bg-slate-700 hover:bg-slate-600 text-slate-200 px-3 py-1.5 rounded-lg transition-colors">
+                            Επαναφορά
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-5 sm:p-6 space-y-5">
+                    <!-- Action Checklist Buttons -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <button onclick="toggleListFix('splitName')" id="fix-btn-splitName" class="text-left p-3 rounded-xl border-2 border-rose-200 bg-rose-50/70 hover:bg-rose-100/70 transition-all flex flex-col justify-between gap-2">
+                            <div class="flex items-center justify-between w-full">
+                                <span class="text-xs font-bold text-rose-700 uppercase">Λάθος #1</span>
+                                <span id="fix-icon-splitName" class="text-base">❌</span>
+                            </div>
+                            <p class="text-xs font-semibold text-slate-800">Ονοματεπώνυμο σε 1 κελί → Διαχωρισμός σε Όνομα & Επώνυμο</p>
+                        </button>
+
+                        <button onclick="toggleListFix('removeBlankRow')" id="fix-btn-removeBlankRow" class="text-left p-3 rounded-xl border-2 border-rose-200 bg-rose-50/70 hover:bg-rose-100/70 transition-all flex flex-col justify-between gap-2">
+                            <div class="flex items-center justify-between w-full">
+                                <span class="text-xs font-bold text-rose-700 uppercase">Λάθος #2</span>
+                                <span id="fix-icon-removeBlankRow" class="text-base">❌</span>
+                            </div>
+                            <p class="text-xs font-semibold text-slate-800">Κενή γραμμή στη μέση → Διαγραφή κενής γραμμής</p>
+                        </button>
+
+                        <button onclick="toggleListFix('separateTotal')" id="fix-btn-separateTotal" class="text-left p-3 rounded-xl border-2 border-rose-200 bg-rose-50/70 hover:bg-rose-100/70 transition-all flex flex-col justify-between gap-2">
+                            <div class="flex items-center justify-between w-full">
+                                <span class="text-xs font-bold text-rose-700 uppercase">Λάθος #3</span>
+                                <span id="fix-icon-separateTotal" class="text-base">❌</span>
+                            </div>
+                            <p class="text-xs font-semibold text-slate-800">Μέσος Όρος κολλητά → Εισαγωγή κενής γραμμής από πάνω</p>
+                        </button>
+
+                        <button onclick="toggleListFix('clearBorder')" id="fix-btn-clearBorder" class="text-left p-3 rounded-xl border-2 border-rose-200 bg-rose-50/70 hover:bg-rose-100/70 transition-all flex flex-col justify-between gap-2">
+                            <div class="flex items-center justify-between w-full">
+                                <span class="text-xs font-bold text-rose-700 uppercase">Λάθος #4</span>
+                                <span id="fix-icon-clearBorder" class="text-base">❌</span>
+                            </div>
+                            <p class="text-xs font-semibold text-slate-800">Σημείωση κολλητά στα δεξιά → Καθαρισμός γύρω κελιών</p>
+                        </button>
+                    </div>
+
+                    <!-- Interactive Sorting Toolbar (Enabled once all 4 are fixed, or clickable to see why it fails!) -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-100 px-4 py-3 rounded-xl border border-slate-200">
+                        <div class="flex items-center gap-2 text-sm text-slate-700">
+                            <span class="font-bold">Δοκιμή Ταξινόμησης (Sort):</span>
+                            <span class="text-xs text-slate-500 hidden sm:inline">Δοκίμασε να ταξινομήσεις τη λίστα αλφαβητικά!</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="testSortList('asc')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white hover:bg-excel-50 text-slate-800 border border-slate-300 shadow-sm transition-all flex items-center gap-1.5">
+                                <span>🔼 Ταξινόμηση Α → Ω</span>
+                            </button>
+                            <button onclick="testSortList('desc')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white hover:bg-excel-50 text-slate-800 border border-slate-300 shadow-sm transition-all flex items-center gap-1.5">
+                                <span>🔽 Ταξινόμηση Ω → Α</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Feedback message for sorting / fixing -->
+                    <div id="list-feedback-banner" class="hidden p-3.5 rounded-xl border text-sm font-medium"></div>
+
+                    <!-- Simulated Excel Table for Data List -->
+                    <div class="overflow-x-auto border border-slate-300 rounded-xl shadow-sm">
+                        <table id="data-list-table" class="w-full border-collapse text-sm min-w-[560px]">
+                            <!-- Dynamically rendered by renderListLab() -->
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =====================================================================
+             SECTION 3: SELF-CHECK QUIZ (ΚΟΥΙΖ ΑΥΤΟΑΞΙΟΛΟΓΗΣΗΣ)
+             ===================================================================== -->
+        <section id="section-quiz" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-excel-700 bg-excel-100 px-2.5 py-1 rounded-md">Αυτοαξιολόγηση</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Κουίζ: Έλεγξε τις Γνώσεις σου!</h2>
+                        <p class="text-slate-600 text-sm">5 ερωτήσεις πολλαπλής επιλογής πάνω στην ύλη της Πληροφορικής Β' Γυμνασίου.</p>
+                    </div>
+                    <div class="bg-slate-100 px-4 py-2.5 rounded-xl text-center shrink-0">
+                        <div class="text-xs text-slate-500 font-semibold">Βαθμολογία</div>
+                        <div class="text-xl font-extrabold text-excel-700"><span id="quiz-score">0</span> / 5</div>
+                    </div>
+                </div>
+
+                <div id="quiz-questions-container" class="space-y-6">
+                    <!-- Quiz questions rendered via JS -->
+                </div>
+
+                <div class="mt-8 pt-5 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <p id="quiz-final-message" class="text-sm font-semibold text-slate-600">
+                        Απάντησε σε όλες τις ερωτήσεις για να δεις το τελικό σου αποτέλεσμα!
+                    </p>
+                    <button onclick="resetQuiz()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold transition-all">
+                        🔄 Επανάληψη Κουίζ
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 mt-auto">
+        Πληροφορική Β' Γυμνασίου (Κύπρος) • Διαδραστικό Εκπαιδευτικό Εργαλείο Υπολογιστικών Φύλλων
+    </footer>
+
+    <!-- =========================================================================
+         JAVASCRIPT LOGIC
+         ========================================================================= -->
+    <script>
+        /* ---------------------------------------------------------------------
+           1. TAB NAVIGATION
+           --------------------------------------------------------------------- */
+        function switchTab(tabId) {
+            const sections = ['references', 'lists', 'quiz'];
+            sections.forEach(sec => {
+                const el = document.getElementById(`section-${sec}`);
+                const btn = document.getElementById(`tab-${sec}`);
+                if (sec === tabId) {
+                    el.classList.remove('hidden');
+                    btn.classList.add('bg-white', 'text-excel-800', 'shadow-sm');
+                    btn.classList.remove('text-excel-100', 'hover:text-white');
+                } else {
+                    el.classList.add('hidden');
+                    btn.classList.remove('bg-white', 'text-excel-800', 'shadow-sm');
+                    btn.classList.add('text-excel-100', 'hover:text-white');
+                }
+            });
+        }
+
+        /* ---------------------------------------------------------------------
+           2. VAT SPREADSHEET SIMULATOR (RELATIVE vs ABSOLUTE REFERENCES)
+           --------------------------------------------------------------------- */
+        const products = [
+            { row: 6, name: 'Σχολική Τσάντα', price: 35.00 },
+            { row: 7, name: 'Αθλητικά Παπούτσια', price: 50.00 },
+            { row: 8, name: 'Βιβλίο Πληροφορικής', price: 12.00 },
+            { row: 9, name: 'Τετράδιο 100 φύλλων', price: 2.00 }
+        ];
+
+        let vatState = {
+            rate: 0.19,
+            mode: 'relative', // 'relative' (=B6*B3) or 'absolute' (=B6*$B$3)
+            autoFilled: false,
+            selectedRow: 6
+        };
+
+        function updateVatRate() {
+            const select = document.getElementById('vat-rate-select');
+            vatState.rate = parseFloat(select.value);
+            document.getElementById('cell-B3').textContent = `${Math.round(vatState.rate * 100)}%`;
+            renderVatSpreadsheet();
+        }
+
+        function setFormulaMode(mode) {
+            vatState.mode = mode;
+            const btnRel = document.getElementById('btn-mode-relative');
+            const btnAbs = document.getElementById('btn-mode-absolute');
+
+            if (mode === 'relative') {
+                btnRel.className = "px-3.5 py-2 rounded-lg font-mono text-sm font-semibold border transition-all flex items-center gap-2 bg-rose-50 text-rose-800 border-rose-300 ring-2 ring-rose-500/30";
+                btnAbs.className = "px-3.5 py-2 rounded-lg font-mono text-sm font-semibold border transition-all flex items-center gap-2 bg-white text-slate-700 border-slate-300 hover:bg-excel-50";
+            } else {
+                btnAbs.className = "px-3.5 py-2 rounded-lg font-mono text-sm font-semibold border transition-all flex items-center gap-2 bg-excel-50 text-excel-900 border-excel-400 ring-2 ring-excel-500/30";
+                btnRel.className = "px-3.5 py-2 rounded-lg font-mono text-sm font-semibold border transition-all flex items-center gap-2 bg-white text-slate-700 border-slate-300 hover:bg-rose-50";
+            }
+            renderVatSpreadsheet();
+        }
+
+        function runAutoFill() {
+            vatState.autoFilled = true;
+            vatState.selectedRow = 7; // Highlight row 7 to immediately show the effect!
+            document.getElementById('btn-autofill').classList.remove('pulse-btn');
+            renderVatSpreadsheet();
+        }
+
+        function resetAutoFill() {
+            vatState.autoFilled = false;
+            vatState.selectedRow = 6;
+            document.getElementById('btn-autofill').classList.add('pulse-btn');
+            renderVatSpreadsheet();
+        }
+
+        function selectVatRow(row) {
+            if (!vatState.autoFilled && row > 6) return;
+            vatState.selectedRow = row;
+            renderVatSpreadsheet();
+        }
+
+        function inspectCell(cellId) {
+            document.getElementById('active-cell-name').textContent = cellId;
+            if (cellId === 'B3') {
+                document.getElementById('formula-bar-display').textContent = vatState.rate.toString();
+            } else {
+                document.getElementById('formula-bar-display').textContent = '';
+            }
+        }
+
+        function getFormulaForRow(row) {
+            if (vatState.mode === 'relative') {
+                const refRow = row - 3; // Row 6 -> B3, Row 7 -> B4, Row 8 -> B5, Row 9 -> B6
+                return `=B${row}*B${refRow}`;
+            } else {
+                return `=B${row}*$B$3`;
+            }
+        }
+
+        function calculateVatCell(row, price) {
+            if (vatState.mode === 'absolute') {
+                const vat = price * vatState.rate;
+                return { value: vat.toFixed(2) + ' €', error: false, rawVat: vat };
+            } else {
+                // Relative mode
+                if (row === 6) {
+                    const vat = price * vatState.rate;
+                    return { value: vat.toFixed(2) + ' €', error: false, rawVat: vat };
+                } else if (row === 7) {
+                    // =B7*B4 -> B4 is empty (0)
+                    return { value: '0.00 €', error: true, reason: 'Πολλαπλασιάζει με το κενό κελί B4!' };
+                } else if (row === 8) {
+                    // =B8*B5 -> B5 contains text ("Αρχική Τιμή (€)") -> #VALUE!
+                    return { value: '#VALUE!', error: true, reason: 'Πολλαπλασιάζει αριθμό με κείμενο (B5)!' };
+                } else if (row === 9) {
+                    // =B9*B6 -> B6 is 35.00!
+                    const wrongVat = price * products[0].price;
+                    return { value: wrongVat.toFixed(2) + ' €', error: true, reason: 'Πολλαπλασιάζει με την τιμή της τσάντας (B6 = 35€)!' };
+                }
+            }
+        }
+
+        function renderVatSpreadsheet() {
+            const tbody = document.getElementById('vat-spreadsheet-body');
+            // Remove existing dynamic rows (rows 6-9)
+            const oldRows = tbody.querySelectorAll('.dynamic-product-row');
+            oldRows.forEach(r => r.remove());
+
+            // Clear previous reference highlights
+            ['B3', 'A4', 'B4', 'B5'].forEach(id => {
+                const el = document.getElementById(`cell-${id}`);
+                if (el) el.classList.remove('cell-ref-primary', 'cell-ref-secondary');
+            });
+
+            products.forEach((prod) => {
+                const r = prod.row;
+                const isComputed = (r === 6 || vatState.autoFilled);
+                const isSelected = (vatState.selectedRow === r);
+                const calc = isComputed ? calculateVatCell(r, prod.price) : null;
+
+                let finalPriceText = '—';
+                if (isComputed && calc) {
+                    if (calc.value === '#VALUE!') {
+                        finalPriceText = '#VALUE!';
+                    } else {
+                        finalPriceText = (prod.price + calc.rawVat).toFixed(2) + ' €';
+                    }
+                }
+
+                const tr = document.createElement('tr');
+                tr.className = 'dynamic-product-row transition-colors';
+
+                tr.innerHTML = `
+                    <td class="bg-slate-100 border border-slate-300 text-center text-xs font-semibold text-slate-500 py-2.5">${r}</td>
+                    <td class="border border-slate-300 px-3 py-2.5 font-medium text-slate-800">${prod.name}</td>
+                    <td id="cell-B${r}" class="border border-slate-300 px-3 py-2.5 font-mono text-right text-slate-700">${prod.price.toFixed(2)} €</td>
+                    <td id="cell-C${r}" onclick="selectVatRow(${r})" class="border border-slate-300 px-3 py-2.5 font-mono text-right relative transition-all ${isComputed ? 'cursor-pointer font-bold' : 'text-slate-300'} ${isSelected ? 'cell-selected' : ''} ${calc && calc.error ? 'text-rose-600 bg-rose-50/70' : 'text-excel-800'}">
+                        ${isComputed ? calc.value : ''}
+                        ${r === 6 ? `<div onclick="event.stopPropagation(); runAutoFill();" title="Σύρε / Κάνε κλικ για αντιγραφή προς τα κάτω" class="autofill-handle"></div>` : ''}
+                    </td>
+                    <td class="border border-slate-300 px-3 py-2.5 font-mono text-right ${calc && calc.error ? 'text-rose-500' : 'text-slate-700'}">
+                        ${finalPriceText}
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            // Highlight referenced cells for the currently selected row in Column C
+            const selRow = vatState.selectedRow;
+            document.getElementById('active-cell-name').textContent = `C${selRow}`;
+            document.getElementById('formula-bar-display').textContent = getFormulaForRow(selRow);
+
+            const priceCell = document.getElementById(`cell-B${selRow}`);
+            if (priceCell) priceCell.classList.add('cell-ref-primary');
+
+            if (vatState.mode === 'absolute') {
+                const vatCell = document.getElementById('cell-B3');
+                if (vatCell) vatCell.classList.add('cell-ref-secondary');
+            } else {
+                const relTargetRow = selRow - 3;
+                const relCell = document.getElementById(`cell-B${relTargetRow}`);
+                if (relCell) relCell.classList.add('cell-ref-secondary');
+            }
+
+            // Update pedagogical explanation box
+            const expBox = document.getElementById('vat-explanation-box');
+            if (!vatState.autoFilled) {
+                expBox.className = "p-4 rounded-xl border text-sm leading-relaxed bg-blue-50 border-blue-200 text-blue-950";
+                expBox.innerHTML = `
+                    <strong>👀 Παρατήρησε το κελί C6:</strong> Ο τύπος είναι <code class="font-mono font-bold bg-white px-1.5 py-0.5 rounded border border-blue-200">${getFormulaForRow(6)}</code>. 
+                    Και στις δύο περιπτώσεις το C6 υπολογίζει σωστά τον ΦΠΑ της τσάντας. 
+                    Πάτησε τώρα <strong>«⬇️ Αντιγραφή Λαβής (C6 → C9)»</strong> για να δεις τι θα συμβεί στα υπόλοιπα προϊόντα!
+                `;
+            } else if (vatState.mode === 'relative') {
+                const selCalc = calculateVatCell(selRow, products[selRow - 6].price);
+                expBox.className = "p-4 rounded-xl border text-sm leading-relaxed bg-rose-50 border-rose-200 text-rose-950";
+                expBox.innerHTML = `
+                    <div class="flex items-start gap-2.5">
+                        <span class="text-lg">🚨</span>
+                        <div>
+                            <strong>Πρόβλημα με τη Σχετική Αναφορά!</strong> Επειδή δεν βάλαμε <code class="font-mono font-bold">$</code> στο <code class="font-mono">B3</code>, 
+                            καθώς αντιγράψαμε τον τύπο προς τα κάτω, το <code class="font-mono">B3</code> μετακινήθηκε κι αυτό (<code class="font-mono">B4, B5, B6</code>)!
+                            <br><span class="text-xs mt-1 inline-block font-semibold text-rose-800">Επιλεγμένο κελί C${selRow}: ${getFormulaForRow(selRow)} → ${selRow === 6 ? 'Εδώ έτυχε να δείχνει στο B3.' : selCalc.reason}</span>
+                            <br><span class="text-xs mt-1 inline-block">👉 Επίλεξε τώρα <strong>«=B6*$B$3 Με $ (Σωστό)»</strong> για να κλειδώσεις το κελί του ΦΠΑ!</span>
+                        </div>
+                    </div>
+                `;
+            } else {
+                expBox.className = "p-4 rounded-xl border text-sm leading-relaxed bg-excel-50 border-excel-200 text-excel-950";
+                expBox.innerHTML = `
+                    <div class="flex items-start gap-2.5">
+                        <span class="text-lg">✅</span>
+                        <div>
+                            <strong>Άψογα! Η Απόλυτη Αναφορά (<code class="font-mono font-bold">$B$3</code>) έλυσε το πρόβλημα:</strong> 
+                            Κάνε κλικ στα κελιά <code class="font-mono">C6, C7, C8, C9</code> και δες τη γραμμή τύπων (<code class="font-mono">fx</code>): 
+                            η τιμή του προϊόντος αλλάζει σχετικά (<code class="font-mono">B6, B7, B8, B9</code>), ενώ ο συντελεστής ΦΠΑ παραμένει <strong>πάντα κλειδωμένος</strong> στο <code class="font-mono font-bold">$B$3</code>!
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        /* ---------------------------------------------------------------------
+           3. MINI-PRACTICE DRILL (PREDICT THE COPIED FORMULA)
+           --------------------------------------------------------------------- */
+        const drills = [
+            {
+                sourceCell: 'D2',
+                formula: '=B2+C2',
+                direction: 'Κάτω στο κελί D3 (1 γραμμή κάτω)',
+                options: ['=B2+C2', '=B3+C3', '=C2+D2', '=$B$3+$C$3'],
+                correct: 1,
+                explanation: 'Και οι δύο αναφορές (B2 και C2) είναι σχετικές. Όταν αντιγράφουμε 1 γραμμή κάτω, οι αριθμοί γραμμών αυξάνονται κατά 1: =B3+C3.'
+            },
+            {
+                sourceCell: 'D4',
+                formula: '=C4*$C$2',
+                direction: 'Κάτω στο κελί D5 (1 γραμμή κάτω)',
+                options: ['=C5*$C$3', '=C4*$C$2', '=C5*$C$2', '=D5*$C$2'],
+                correct: 2,
+                explanation: 'Το C4 είναι σχετική αναφορά και γίνεται C5. Το $C$2 είναι απόλυτη αναφορά και παραμένει αμετάβλητο ($C$2).'
+            },
+            {
+                sourceCell: 'B5',
+                formula: '=B2+B3',
+                direction: 'Δεξιά στο κελί C5 (1 στήλη δεξιά)',
+                options: ['=C2+C3', '=B3+B4', '=B2+B3', '=C3+C4'],
+                correct: 0,
+                explanation: 'Όταν αντιγράφουμε οριζόντια (προς τα δεξιά), αλλάζει το γράμμα της στήλης (από B σε C) ενώ οι αριθμοί γραμμών μένουν ίδιοι: =C2+C3.'
+            },
+            {
+                sourceCell: 'C3',
+                formula: '=$B3*C$2',
+                direction: 'Κάτω στο κελί C4 (1 γραμμή κάτω)',
+                options: ['=$B4*C$3', '=$B3*C$2', '=$B4*C$2', '=$C4*D$2'],
+                correct: 2,
+                explanation: 'Μεικτές αναφορές: Στο $B3 η γραμμή 3 δεν έχει $ άρα γίνεται $B4. Στο C$2 η γραμμή 2 είναι κλειδωμένη με $ άρα μένει C$2!'
+            }
+        ];
+
+        let currentDrillIndex = 0;
+        let drillAnswered = false;
+
+        function renderDrill() {
+            const d = drills[currentDrillIndex];
+            document.getElementById('drill-counter').textContent = currentDrillIndex + 1;
+            document.getElementById('drill-total').textContent = drills.length;
+            drillAnswered = false;
+
+            const container = document.getElementById('drill-container');
+            container.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-xl border border-slate-200">
+                    <div>
+                        <span class="text-xs text-slate-500 font-semibold">Αρχικός τύπος στο κελί <strong>${d.sourceCell}</strong>:</span>
+                        <div class="font-mono text-lg font-bold text-excel-800 mt-0.5">${d.formula}</div>
+                    </div>
+                    <div class="sm:text-right">
+                        <span class="text-xs text-slate-500 font-semibold">Αντιγραφή προς:</span>
+                        <div class="text-sm font-bold text-slate-800 mt-0.5">📍 ${d.direction}</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    ${d.options.map((opt, idx) => `
+                        <button onclick="checkDrillAnswer(${idx})" id="drill-opt-${idx}" class="font-mono text-left px-4 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 font-semibold text-slate-800 transition-all flex items-center justify-between">
+                            <span>${opt}</span>
+                            <span class="text-xs text-slate-400 font-sans">Επιλογή ${idx + 1}</span>
+                        </button>
+                    `).join('')}
+                </div>
+
+                <div id="drill-feedback" class="hidden p-3.5 rounded-xl text-sm border"></div>
+
+                <div class="flex justify-end">
+                    <button onclick="nextDrill()" id="btn-next-drill" class="hidden px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-sm font-semibold transition-all">
+                        Επόμενη Πρόκληση →
+                    </button>
+                </div>
+            `;
+        }
+
+        function checkDrillAnswer(selectedIdx) {
+            if (drillAnswered) return;
+            drillAnswered = true;
+            const d = drills[currentDrillIndex];
+            const fb = document.getElementById('drill-feedback');
+            const nextBtn = document.getElementById('btn-next-drill');
+
+            d.options.forEach((_, idx) => {
+                const btn = document.getElementById(`drill-opt-${idx}`);
+                btn.disabled = true;
+                if (idx === d.correct) {
+                    btn.className = "font-mono text-left px-4 py-3 rounded-xl border-2 border-excel-500 bg-excel-50 font-bold text-excel-900 flex items-center justify-between";
+                    btn.innerHTML += `<span>✅</span>`;
+                } else if (idx === selectedIdx && idx !== d.correct) {
+                    btn.className = "font-mono text-left px-4 py-3 rounded-xl border-2 border-rose-400 bg-rose-50 font-semibold text-rose-900 flex items-center justify-between";
+                    btn.innerHTML += `<span>❌</span>`;
+                }
+            });
+
+            fb.classList.remove('hidden');
+            if (selectedIdx === d.correct) {
+                fb.className = "p-3.5 rounded-xl text-sm border bg-excel-50 border-excel-200 text-excel-950";
+                fb.innerHTML = `<strong>Σωστά! 🎉</strong> ${d.explanation}`;
+            } else {
+                fb.className = "p-3.5 rounded-xl text-sm border bg-rose-50 border-rose-200 text-rose-950";
+                fb.innerHTML = `<strong>Όχι ακριβώς!</strong> ${d.explanation}`;
+            }
+
+            nextBtn.classList.remove('hidden');
+            if (currentDrillIndex === drills.length - 1) {
+                nextBtn.textContent = "↻ Επανάληψη Εξάσκησης";
+            }
+        }
+
+        function nextDrill() {
+            currentDrillIndex = (currentDrillIndex + 1) % drills.length;
+            renderDrill();
+        }
+
+
+        /* ---------------------------------------------------------------------
+           4. DATA LIST LAB (SPOT & FIX THE 4 MISTAKES)
+           --------------------------------------------------------------------- */
+        let listFixes = {
+            splitName: false,
+            removeBlankRow: false,
+            separateTotal: false,
+            clearBorder: false
+        };
+
+        let studentsData = [
+            { first: 'Ελένη', last: 'Χαραλάμπους', grade: 19 },
+            { first: 'Ανδρέας', last: 'Γεωργίου', grade: 17 },
+            { first: 'Μαρία', last: 'Νικολάου', grade: 20 },
+            { first: 'Κωνσταντίνος', last: 'Ιωάννου', grade: 16 }
+        ];
+
+        let listSortOrder = 'none'; // 'none', 'asc', 'desc'
+
+        function toggleListFix(fixKey) {
+            listFixes[fixKey] = !listFixes[fixKey];
+            hideListBanner();
+            renderListLab();
+        }
+
+        function resetListLab() {
+            listFixes = {
+                splitName: false,
+                removeBlankRow: false,
+                separateTotal: false,
+                clearBorder: false
+            };
+            listSortOrder = 'none';
+            studentsData = [
+                { first: 'Ελένη', last: 'Χαραλάμπους', grade: 19 },
+                { first: 'Ανδρέας', last: 'Γεωργίου', grade: 17 },
+                { first: 'Μαρία', last: 'Νικολάου', grade: 20 },
+                { first: 'Κωνσταντίνος', last: 'Ιωάννου', grade: 16 }
+            ];
+            hideListBanner();
+            renderListLab();
+        }
+
+        function showListBanner(type, htmlMsg) {
+            const banner = document.getElementById('list-feedback-banner');
+            banner.classList.remove('hidden');
+            if (type === 'error') {
+                banner.className = "p-3.5 rounded-xl border text-sm font-medium bg-rose-50 border-rose-200 text-rose-900";
+            } else {
+                banner.className = "p-3.5 rounded-xl border text-sm font-medium bg-excel-50 border-excel-200 text-excel-900";
+            }
+            banner.innerHTML = htmlMsg;
+        }
+
+        function hideListBanner() {
+            document.getElementById('list-feedback-banner').classList.add('hidden');
+        }
+
+        function testSortList(direction) {
+            const remainingErrors = Object.values(listFixes).filter(v => !v).length;
+
+            if (remainingErrors > 0) {
+                let reasons = [];
+                if (!listFixes.splitName) reasons.push("το <strong>Όνομα και Επώνυμο</strong> είναι στο ίδιο κελί (δεν μπορείς να ταξινομήσεις κατά Επώνυμο!)");
+                if (!listFixes.removeBlankRow) reasons.push("υπάρχει <strong>κενή γραμμή</strong> στη μέση που κόβει τη λίστα στα δύο");
+                if (!listFixes.separateTotal) reasons.push("ο <strong>Μέσος Όρος</strong> είναι κολλητά στη λίστα και θα ταξινομηθεί μαζί με τους μαθητές!");
+                if (!listFixes.clearBorder) reasons.push("υπάρχει <strong>σημείωση κολλητά</strong> στα δεξιά της λίστας");
+
+                showListBanner('error', `⚠️ <strong>Η ταξινόμηση απέτυχε!</strong> Απομένουν ${remainingErrors} λάθη: ${reasons.join(' • ')}. Διόρθωσε τα κουμπιά πιο πάνω και ξαναδοκίμασε!`);
+                return;
+            }
+
+            // All 4 fixed! Perform clean sort by Last Name (Επώνυμο)
+            listSortOrder = direction;
+            studentsData.sort((a, b) => {
+                const cmp = a.last.localeCompare(b.last, 'el');
+                return direction === 'asc' ? cmp : -cmp;
+            });
+
+            renderListLab();
+            showListBanner('success', `🎉 <strong>Επιτυχής Ταξινόμηση (${direction === 'asc' ? 'Α → Ω' : 'Ω → Α'}) κατά Επώνυμο!</strong> Επειδή η λίστα ακολουθεί και τους 4 κανόνες, το Excel αναγνώρισε αυτόματα τις στήλες και άφησε τον Μέσο Όρο στη θέση του!`);
+        }
+
+        function renderListLab() {
+            // Update fix button states
+            const keys = ['splitName', 'removeBlankRow', 'separateTotal', 'clearBorder'];
+            let fixedCount = 0;
+
+            keys.forEach(k => {
+                const btn = document.getElementById(`fix-btn-${k}`);
+                const icon = document.getElementById(`fix-icon-${k}`);
+                if (listFixes[k]) {
+                    fixedCount++;
+                    btn.className = "text-left p-3 rounded-xl border-2 border-excel-500 bg-excel-50 transition-all flex flex-col justify-between gap-2";
+                    icon.textContent = "✅";
+                } else {
+                    btn.className = "text-left p-3 rounded-xl border-2 border-rose-200 bg-rose-50/70 hover:bg-rose-100/70 transition-all flex flex-col justify-between gap-2";
+                    icon.textContent = "❌";
+                }
+            });
+
+            // Update status badge
+            const badge = document.getElementById('list-status-badge');
+            const remaining = 4 - fixedCount;
+            if (remaining === 0) {
+                badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-excel-500/20 text-excel-200 border border-excel-400/50";
+                badge.textContent = "✅ Σωστή Λίστα Δεδομένων (0 λάθη)";
+            } else {
+                badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-200 border border-rose-400/40";
+                badge.textContent = `⚠️ Λανθασμένη Λίστα (${remaining} ${remaining === 1 ? 'λάθος' : 'λάθη'})`;
+            }
+
+            // Build Spreadsheet Table HTML
+            const table = document.getElementById('data-list-table');
+            const split = listFixes.splitName;
+            const noBlank = listFixes.removeBlankRow;
+            const sepTotal = listFixes.separateTotal;
+            const cleanRight = listFixes.clearBorder;
+
+            const avgGrade = (studentsData.reduce((acc, s) => acc + s.grade, 0) / studentsData.length).toFixed(1);
+
+            let rowNum = 1;
+            let html = `
+                <thead>
+                    <tr class="bg-slate-200/80 text-slate-600 font-semibold text-xs">
+                        <th class="border border-slate-300 w-10 py-1.5 text-center bg-slate-200"></th>
+                        <th class="border border-slate-300 py-1.5 text-center">A</th>
+                        <th class="border border-slate-300 py-1.5 text-center">B</th>
+                        <th class="border border-slate-300 py-1.5 text-center">C</th>
+                        <th class="border border-slate-300 py-1.5 text-center">D</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white">
+                    <!-- Title Row -->
+                    <tr>
+                        <td class="bg-slate-100 border border-slate-300 text-center text-xs font-semibold text-slate-500 py-2">${rowNum++}</td>
+                        <td colspan="4" class="border border-slate-300 px-3 py-2 font-bold text-slate-800 bg-slate-50">ΒΑΘΜΟΛΟΓΙΑ ΠΛΗΡΟΦΟΡΙΚΗΣ - Β' ΓΥΜΝΑΣΙΟΥ</td>
+                    </tr>
+                    <!-- Empty separator row below title -->
+                    <tr>
+                        <td class="bg-slate-100 border border-slate-300 text-center text-xs font-semibold text-slate-500 py-2">${rowNum++}</td>
+                        <td class="border border-slate-300 px-3 py-2"></td>
+                        <td class="border border-slate-300 px-3 py-2"></td>
+                        <td class="border border-slate-300 px-3 py-2"></td>
+                        <td class="border border-slate-300 px-3 py-2"></td>
+                    </tr>
+                    <!-- Headers Row -->
+                    <tr class="font-bold text-slate-900 bg-excel-100/60">
+                        <td class="bg-slate-100 border border-slate-300 text-center text-xs font-semibold text-slate-500 py-2">${rowNum++}</td>
+                        ${split ? `
+                            <td class="border border-slate-300 px-3 py-2 text-excel-900">Όνομα</td>
+                            <td class="border border-slate-300 px-3 py-2 text-excel-900">Επώνυμο ${listSortOrder !== 'none' ? (listSortOrder === 'asc' ? '🔼' : '🔽') : ''}</td>
+                            <td class="border border-slate-300 px-3 py-2 text-right text-excel-900">Βαθμός</td>
+                            <td class="border border-slate-300 px-3 py-2 bg-white font-normal text-xs text-slate-400 italic">${cleanRight ? '(άδειο κελί)' : ''}</td>
+                        ` : `
+                            <td class="border border-rose-300 px-3 py-2 bg-rose-100/70 text-rose-900">Ονοματεπώνυμο ⚠️</td>
+                            <td class="border border-slate-300 px-3 py-2 text-right">Βαθμός</td>
+                            <td class="border border-slate-300 px-3 py-2 bg-white font-normal text-xs text-slate-400 italic">${cleanRight ? '(άδειο κελί)' : ''}</td>
+                            <td class="border border-slate-300 px-3 py-2 bg-white"></td>
+                        `}
+                    </tr>
+            `;
+
+            // Student Rows
+            studentsData.forEach((st, idx) => {
+                // Insert blank row in the middle if not fixed
+                if (idx === 2 && !noBlank) {
+                    html += `
+                        <tr class="bg-rose-100/70">
+                            <td class="bg-slate-100 border border-slate-300 text-center text-xs font-semibold text-slate-500 py-2">${rowNum++}</td>
+                            <td colspan="4" class="border border-rose-300 px-3 py-2 text-center text-xs font-bold text-rose-700">⚠️ ΚΕΝΗ ΓΡΑΜΜΗ ΑΝΑΜΕΣΑ ΣΤΑ ΔΕΔΟΜΕΝΑ!</td>
+                        </tr>
+                    `;
+                }
+
+                // Stray note on row index 1 if not fixed
+                const strayNoteHtml = (!cleanRight && idx === 1)
+                    ? `<span class="text-xs font-bold text-rose-700">⚠️ Σημείωση: Έλεγχος απουσιών!</span>`
+                    : `<span class="text-xs text-slate-300 italic"></span>`;
+
+                html += `
+                    <tr>
+                        <td class="bg-slate-100 border border-slate-300 text-center text-xs font-semibold text-slate-500 py-2">${rowNum++}</td>
+                        ${split ? `
+                            <td class="border border-slate-300 px-3 py-2">${st.first}</td>
+                            <td class="border border-slate-300 px-3 py-2 font-medium">${st.last}</td>
+                            <td class="border border-slate-300 px-3 py-2 font-mono text-right">${st.grade}</td>
+                            <td class="border ${!cleanRight && idx === 1 ? 'border-rose-300 bg-rose-100/70' : 'border-slate-300'} px-3 py-2">${strayNoteHtml}</td>
+                        ` : `
+                            <td class="border border-rose-200 px-3 py-2 bg-rose-50/40">${st.first} ${st.last}</td>
+                            <td class="border border-slate-300 px-3 py-2 font-mono text-right">${st.grade}</td>
+                            <td class="border ${!cleanRight && idx === 1 ? 'border-rose-300 bg-rose-100/70' : 'border-slate-300'} px-3 py-2">${strayNoteHtml}</td>
+                            <td class="border border-slate-300 px-3 py-2"></td>
+                        `}
+                    </tr>
+                `;
+            });
+
+            // Empty separator row before summary if fixed!
+            if (sepTotal) {
+                html += `
+                    <tr class="bg-excel-50/50">
+                        <td class="bg-slate-100 border border-slate-300 text-center text-xs font-semibold text-slate-500 py-2">${rowNum++}</td>
+                        <td colspan="4" class="border border-slate-300 px-3 py-1.5 text-center text-xs font-semibold text-excel-700">✓ Κενή διαχωριστική γραμμή πάνω από τα συγκεντρωτικά</td>
+                    </tr>
+                `;
+            }
+
+            // Summary Row (Μέσος Όρος)
+            html += `
+                <tr class="font-bold ${sepTotal ? 'bg-slate-100 text-slate-900' : 'bg-rose-100/70 text-rose-950'}">
+                    <td class="bg-slate-100 border border-slate-300 text-center text-xs font-semibold text-slate-500 py-2">${rowNum++}</td>
+                    ${split ? `
+                        <td colspan="2" class="border ${sepTotal ? 'border-slate-300' : 'border-rose-300'} px-3 py-2">Μέσος Όρος Βαθμολογίας: ${!sepTotal ? '⚠️ (κολλητά στη λίστα!)' : ''}</td>
+                        <td class="border ${sepTotal ? 'border-slate-300' : 'border-rose-300'} px-3 py-2 font-mono text-right text-excel-800">${avgGrade}</td>
+                        <td class="border border-slate-300 px-3 py-2 bg-white"></td>
+                    ` : `
+                        <td class="border ${sepTotal ? 'border-slate-300' : 'border-rose-300'} px-3 py-2">Μέσος Όρος: ${!sepTotal ? '⚠️ (κολλητά στη λίστα!)' : ''}</td>
+                        <td class="border ${sepTotal ? 'border-slate-300' : 'border-rose-300'} px-3 py-2 font-mono text-right">${avgGrade}</td>
+                        <td class="border border-slate-300 px-3 py-2 bg-white"></td>
+                        <td class="border border-slate-300 px-3 py-2 bg-white"></td>
+                    `}
+                </tr>
+            </tbody>`;
+
+            table.innerHTML = html;
+        }
+
+
+        /* ---------------------------------------------------------------------
+           5. SELF-CHECK QUIZ (5 QUESTIONS)
+           --------------------------------------------------------------------- */
+        const quizQuestions = [
+            {
+                q: "Ποιο σύμβολο χρησιμοποιούμε στο Excel για να μετατρέψουμε μια σχετική αναφορά κελιού σε απόλυτη (κλειδωμένη);",
+                options: [
+                    "Το σύμβολο # (π.χ. #A#1)",
+                    "Το σύμβολο $ (π.χ. $A$1)",
+                    "Το σύμβολο @ (π.χ. @A@1)",
+                    "Το σύμβολο & (π.χ. &A&1)"
+                ],
+                correct: 1,
+                explanation: "Το σύμβολο του δολαρίου ($) κλειδώνει τη στήλη ή/και τη γραμμή μιας αναφοράς κελιού (π.χ. $A$1), ώστε να μην αλλάζει κατά την αντιγραφή."
+            },
+            {
+                q: "Στο κελί D2 έχουμε τον τύπο =B2*$B$1. Αν αντιγράψουμε αυτόν τον τύπο προς τα κάτω στο κελί D3, ποιος τύπος θα εμφανιστεί;",
+                options: [
+                    "=B3*$B$2",
+                    "=B2*$B$1",
+                    "=B3*$B$1",
+                    "=C3*$C$1"
+                ],
+                correct: 2,
+                explanation: "Το B2 είναι σχετική αναφορά και προσαρμόζεται σε B3, ενώ το $B$1 είναι απόλυτη αναφορά και παραμένει σταθερό ($B$1)."
+            },
+            {
+                q: "Ποια από τις παρακάτω αναφορές κελιού είναι ΜΕΙΚΤΗ αναφορά (Mixed Reference);",
+                options: [
+                    "C5",
+                    "$C$5",
+                    "$C5",
+                    "5C"
+                ],
+                correct: 2,
+                explanation: "Στο $C5 είναι κλειδωμένη μόνο η στήλη C (με το $), ενώ η γραμμή 5 παραμένει ελεύθερη. Άρα είναι μεικτή αναφορά."
+            },
+            {
+                q: "Γιατί ΔΕΝ πρέπει να γράφουμε το Όνομα και το Επώνυμο ενός μαθητή στο ίδιο κελί σε μια λίστα δεδομένων;",
+                options: [
+                    "Επειδή το Excel δεν επιτρέπει πάνω από 10 γράμματα σε ένα κελί.",
+                    "Επειδή κάθε κελί πρέπει να περιέχει μόνο ένα είδος πληροφορίας, ώστε να μπορούμε να ταξινομήσουμε ή να φιλτράρουμε π.χ. κατά Επώνυμο.",
+                    "Επειδή χαλάει ο υπολογισμός του Μέσου Όρου.",
+                    "Επειδή δεν μπορούμε να βάλουμε περίγραμμα στο κελί."
+                ],
+                correct: 1,
+                explanation: "Βασικός κανόνας των λιστών δεδομένων: κάθε κελί περιέχει μόνο ένα είδος πληροφορίας (ξεχωριστό πεδίο για Όνομα και ξεχωριστό για Επώνυμο)."
+            },
+            {
+                q: "Όταν υπολογίζουμε το Άθροισμα (SUM) στο κάτω μέρος μιας λίστας δεδομένων, τι πρέπει να προσέξουμε;",
+                options: [
+                    "Να το γράψουμε κολλητά στην τελευταία εγγραφή της λίστας.",
+                    "Να αφήσουμε μία κενή γραμμή ανάμεσα στη λίστα και τα συγκεντρωτικά αποτελέσματα.",
+                    "Να βάλουμε μια κενή στήλη ανάμεσα στα δεδομένα.",
+                    "Να γράψουμε το Άθροισμα μέσα στην επικεφαλίδα."
+                ],
+                correct: 1,
+                explanation: "Πρέπει να αφήνουμε τουλάχιστον μία κενή γραμμή πάνω από τα συγκεντρωτικά (Άθροισμα, Μέσος Όρος), ώστε το Excel να μην τα θεωρήσει μέρος της λίστας κατά την ταξινόμηση."
+            }
+        ];
+
+        let quizUserAnswers = new Array(quizQuestions.length).fill(null);
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-questions-container');
+            container.innerHTML = quizQuestions.map((item, qIdx) => {
+                const userAns = quizUserAnswers[qIdx];
+                const isAnswered = userAns !== null;
+
+                return `
+                    <div class="border border-slate-200 rounded-xl p-4 sm:p-5 bg-slate-50/50 space-y-3">
+                        <div class="flex items-start gap-3">
+                            <span class="w-7 h-7 rounded-lg bg-slate-800 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${qIdx + 1}</span>
+                            <h3 class="font-bold text-slate-900 text-sm sm:text-base leading-snug">${item.q}</h3>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-2 pl-0 sm:pl-10">
+                            ${item.options.map((opt, optIdx) => {
+                                let btnClass = "text-left px-4 py-2.5 rounded-xl border text-sm transition-all flex items-center justify-between ";
+                                let badge = "";
+
+                                if (!isAnswered) {
+                                    btnClass += "bg-white border-slate-300 hover:bg-excel-50 hover:border-excel-400 text-slate-800 font-medium";
+                                } else if (optIdx === item.correct) {
+                                    btnClass += "bg-excel-50 border-2 border-excel-500 text-excel-950 font-bold";
+                                    badge = "<span>✅</span>";
+                                } else if (optIdx === userAns && optIdx !== item.correct) {
+                                    btnClass += "bg-rose-50 border-2 border-rose-400 text-rose-950 font-semibold";
+                                    badge = "<span>❌</span>";
+                                } else {
+                                    btnClass += "bg-white/60 border-slate-200 text-slate-400";
+                                }
+
+                                return `
+                                    <button onclick="answerQuiz(${qIdx}, ${optIdx})" ${isAnswered ? 'disabled' : ''} class="${btnClass}">
+                                        <span>${opt}</span>
+                                        ${badge}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        ${isAnswered ? `
+                            <div class="ml-0 sm:ml-10 p-3 rounded-lg text-xs sm:text-sm border ${userAns === item.correct ? 'bg-excel-50/80 border-excel-200 text-excel-900' : 'bg-amber-50 border-amber-200 text-amber-950'}">
+                                <strong>Επεξήγηση:</strong> ${item.explanation}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            updateQuizScore();
+        }
+
+        function answerQuiz(qIdx, optIdx) {
+            if (quizUserAnswers[qIdx] !== null) return;
+            quizUserAnswers[qIdx] = optIdx;
+            renderQuiz();
+        }
+
+        function updateQuizScore() {
+            let score = 0;
+            let answeredCount = 0;
+            quizUserAnswers.forEach((ans, idx) => {
+                if (ans !== null) {
+                    answeredCount++;
+                    if (ans === quizQuestions[idx].correct) score++;
+                }
+            });
+
+            document.getElementById('quiz-score').textContent = score;
+            const msgEl = document.getElementById('quiz-final-message');
+
+            if (answeredCount === quizQuestions.length) {
+                if (score === 5) {
+                    msgEl.innerHTML = `<span class="text-excel-700 font-bold">🏆 Άριστα (5/5)! Είσαι πανέτοιμος/η για το διαγώνισμα της Πληροφορικής!</span>`;
+                } else if (score >= 3) {
+                    msgEl.innerHTML = `<span class="text-blue-700 font-bold">👏 Πολύ καλά (${score}/5)! Διάβασε τις επεξηγήσεις στα λάθη για το απόλυτο 5/5.</span>`;
+                } else {
+                    msgEl.innerHTML = `<span class="text-amber-700 font-bold">📚 Καλή προσπάθεια (${score}/5). Δοκίμασε ξανά τους προσομοιωτές στις ενότητες 1 & 2!</span>`;
+                }
+            } else {
+                msgEl.textContent = `Απάντησες σε ${answeredCount} από τις ${quizQuestions.length} ερωτήσεις.`;
+            }
+        }
+
+        function resetQuiz() {
+            quizUserAnswers = new Array(quizQuestions.length).fill(null);
+            renderQuiz();
+        }
+
+        /* ---------------------------------------------------------------------
+           INITIALIZATION ON PAGE LOAD
+           --------------------------------------------------------------------- */
+        window.addEventListener('DOMContentLoaded', () => {
+            renderVatSpreadsheet();
+            renderDrill();
+            renderListLab();
+            renderQuiz();
+        });
+    </script>
+</body>
+</html>
