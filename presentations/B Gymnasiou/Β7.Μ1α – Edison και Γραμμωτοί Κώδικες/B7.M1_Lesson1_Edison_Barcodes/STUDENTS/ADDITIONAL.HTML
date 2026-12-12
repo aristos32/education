@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Πρόσθετες ασκήσεις</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body class="lang-el" data-page="additional">
+<div id="app-header"></div>
+<main id="main" class="wrap">
+  <section class="extension-hero">
+    <div class="meta"><span class="el">ΓΙΑ ΟΣΟΥΣ ΤΕΛΕΙΩΣΑΝ ΝΩΡΙΤΕΡΑ</span><span class="en">FOR EARLY FINISHERS</span></div>
+    <h1><span class="el">Ατομικές προκλήσεις</span><span class="en">Individual challenges</span></h1>
+    <p><span class="el">Εργάσου ατομικά και ήσυχα στον υπολογιστή. Δεν χρειάζεσαι το Edison. Γράψε τη σκέψη σου και μετά σύγκρινε την απάντησή σου με την προτεινόμενη λύση.</span><span class="en">Work individually and quietly at your computer. You do not need Edison. Write your reasoning, then compare it with the suggested answer.</span></p>
+  </section>
+
+  <div class="extension-progress">
+    <strong><span id="extension-count">0</span> / 3 <span class="el">ολοκληρώθηκαν</span><span class="en">completed</span></strong>
+    <div class="progress-track"><div class="progress-fill" id="extension-fill"></div></div>
+  </div>
+
+  <div class="challenge-grid">
+    <section class="challenge-card" data-challenge>
+      <div class="challenge-top"><span class="challenge-number">01</span><h2><span class="el">Βάλε τη σάρωση στη σωστή σειρά</span><span class="en">Put scanning in order</span></h2></div>
+      <p><span class="el">Ένας μαθητής ανέμειξε τις οδηγίες: <strong>Πάτα Play ×1 — Τοποθέτησε το Edison πάνω στο βέλος — Πάτα Record ×3 — Περίμενε να ολοκληρωθεί η σάρωση.</strong> Γράψε τη σωστή σειρά και εξήγησε γιατί το Play έρχεται τελευταίο.</span><span class="en">A student mixed up the instructions: <strong>Press Play ×1 — Place Edison on the arrow — Press Record ×3 — Wait for scanning to finish.</strong> Write the correct order and explain why Play comes last.</span></p>
+      <div class="field"><label for="note-1"><span class="el">Η σειρά και η αιτιολόγησή σου</span><span class="en">Your sequence and explanation</span></label><textarea id="note-1" data-note></textarea></div>
+      <details><summary><span class="el">Προτεινόμενη λύση</span><span class="en">Suggested answer</span></summary><p><span class="el">Τοποθέτηση πάνω στο βέλος → Record ×3 → αναμονή ολοκλήρωσης σάρωσης → Play ×1. Το Play εκτελεί το πρόγραμμα που πρέπει πρώτα να έχει φορτωθεί μέσω του barcode.</span><span class="en">Place on the arrow → Record ×3 → wait for scanning → Play ×1. Play runs the program, which must first be loaded from the barcode.</span></p></details>
+      <label class="challenge-check"><input type="checkbox" data-done><span><span class="el">Ολοκλήρωσα και έλεγξα την απάντησή μου.</span><span class="en">I completed and checked my answer.</span></span></label>
+    </section>
+
+    <section class="challenge-card" data-challenge>
+      <div class="challenge-top"><span class="challenge-number">02</span><h2><span class="el">Διάλεξε πρόγραμμα και αισθητήρα</span><span class="en">Choose the program and sensor</span></h2></div>
+      <p><span class="el">Ποιο έτοιμο πρόγραμμα και ποιον αισθητήρα χρειάζεσαι σε κάθε περίπτωση; <strong>(α)</strong> Το Edison ακολουθεί μαύρη διαδρομή. <strong>(β)</strong> Ξεκινά χωρίς να αγγίξεις τα κουμπιά του. <strong>(γ)</strong> Αλλάζει πορεία πριν χτυπήσει σε μια καρέκλα. Αναφέρεις επίσης ποιο μέρος προκαλεί την κίνηση;</span><span class="en">Which ready-made program and sensor is needed in each case? <strong>(a)</strong> Edison follows a black route. <strong>(b)</strong> It starts without you touching its buttons. <strong>(c)</strong> It turns before hitting a chair. Can you also name the part that produces movement?</span></p>
+      <div class="field"><label for="note-2"><span class="el">Απαντήσεις (α), (β), (γ) και αιτιολόγηση</span><span class="en">Answers (a), (b), (c) and reasoning</span></label><textarea id="note-2" data-note></textarea></div>
+      <details><summary><span class="el">Προτεινόμενη λύση</span><span class="en">Suggested answer</span></summary><p><span class="el">(α) Ανίχνευση γραμμής — αισθητήρας γραμμής. (β) Οδήγηση με παλαμάκια — αισθητήρας ήχου. (γ) Αποφυγή εμποδίων — αισθητήρας ανίχνευσης εμποδίων. Και στις τρεις περιπτώσεις οι κινητήρες προκαλούν ή αλλάζουν την κίνηση.</span><span class="en">(a) Line tracking — line sensor. (b) Clap-controlled driving — sound sensor. (c) Obstacle avoidance — obstacle-detection sensor. In all three cases, the motors produce or change movement.</span></p></details>
+      <label class="challenge-check"><input type="checkbox" data-done><span><span class="el">Ολοκλήρωσα και έλεγξα την απάντησή μου.</span><span class="en">I completed and checked my answer.</span></span></label>
+    </section>
+
+    <section class="challenge-card" data-challenge>
+      <div class="challenge-top"><span class="challenge-number">03</span><h2><span class="el">Σχεδίασε έναν δίκαιο έλεγχο</span><span class="en">Design a fair test</span></h2></div>
+      <p><span class="el">Σε μια θορυβώδη τάξη το πρόγραμμα παλαμάκιών δεν ανταποκρίνεται πάντα. Θέλεις να ελέγξεις αν φταίει η απόσταση από το ρομπότ και όχι ο γενικός θόρυβος. Ποιο στοιχείο θα αλλάξεις, ποια θα κρατήσεις σταθερά και πώς θα συγκρίνεις τα αποτελέσματα; Μην εκτελέσεις τη δοκιμή—περιέγραψε μόνο το σχέδιό σου.</span><span class="en">In a noisy classroom, the clap-controlled program does not always respond. You want to test whether distance from the robot is the cause rather than general noise. What would you change, what would you keep constant, and how would you compare the results? Do not run the test—describe only your plan.</span></p>
+      <div class="field"><label for="note-3"><span class="el">Το σχέδιο του δίκαιου ελέγχου</span><span class="en">Your fair-test plan</span></label><textarea id="note-3" data-note></textarea></div>
+      <details><summary><span class="el">Προτεινόμενη λύση</span><span class="en">Suggested answer</span></summary><p><span class="el">Αλλάζω μόνο την απόσταση. Κρατώ σταθερά το ίδιο πρόγραμμα, το ίδιο Edison, την περίπου ίδια ένταση παλαμάκιών και παρόμοιο θόρυβο. Κάνω τον ίδιο αριθμό δοκιμών σε κάθε απόσταση και συγκρίνω πόσες φορές ανταποκρίθηκε σωστά.</span><span class="en">Change only distance. Keep the same program, Edison, approximately equal clap volume and similar background noise. Run the same number of trials at each distance and compare successful responses.</span></p></details>
+      <label class="challenge-check"><input type="checkbox" data-done><span><span class="el">Ολοκλήρωσα και έλεγξα την απάντησή μου.</span><span class="en">I completed and checked my answer.</span></span></label>
+    </section>
+  </div>
+
+  <div class="actions"><button class="button secondary" id="extension-reset" type="button"><span class="el">Καθαρισμός απαντήσεων</span><span class="en">Clear answers</span></button></div>
+</main>
+<div id="app-footer"></div>
+<script src="../assets/common.js"></script>
+<script>
+const key='b7m1-extension-1';let saved=[];try{saved=JSON.parse(localStorage.getItem(key)||'[]')}catch(_){}
+const cards=[...document.querySelectorAll('[data-challenge]')];
+function update(){const done=cards.filter(c=>c.querySelector('[data-done]').checked).length;document.querySelector('#extension-count').textContent=done;document.querySelector('#extension-fill').style.width=done/3*100+'%';cards.forEach(c=>c.classList.toggle('done',c.querySelector('[data-done]').checked));const data=cards.map(c=>({note:c.querySelector('[data-note]').value,done:c.querySelector('[data-done]').checked}));try{localStorage.setItem(key,JSON.stringify(data))}catch(_){}}
+cards.forEach((c,i)=>{c.querySelector('[data-note]').value=saved[i]?.note||'';c.querySelector('[data-done]').checked=!!saved[i]?.done;c.querySelector('[data-note]').addEventListener('input',update);c.querySelector('[data-done]').addEventListener('change',update)});
+document.querySelector('#extension-reset').onclick=()=>{cards.forEach(c=>{c.querySelector('[data-note]').value='';c.querySelector('[data-done]').checked=false;c.querySelector('details').open=false});update()};
+update();
+</script>
+</body>
+</html>
