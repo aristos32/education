@@ -1,0 +1,122 @@
+B4.1.M1–M16 Excel Revision Kahoot — Image Sources
+20 images: B41M1-a.png through B41M1-t.png
+
+01. B41M1-a.png
+Question: Ποια διεύθυνση περιλαμβάνει τα κελιά από τη στήλη A έως C και από τη γραμμή 2 έως 5;
+Title: MS Excel: Ranges
+Source page: https://www.techonthenet.com/excel/ranges/index.php
+Source image: https://kimi-web-img.kimi.ai/img/www.techonthenet.com/f2ead6cfb4f532e726b3629238ec59f17f5dc84d.png
+
+02. B41M1-b.png
+Question: Ποιος τύπος αρχείου αντιστοιχεί σε Excel 97-2003 Workbook;
+Title: Save in Excel 97-2003 Format
+Source page: https://formulashq.com/save-in-excel-97-2003-format
+Source image: https://kimi-web-img.kimi.ai/img/formulashq.com/0086edebfab23c981d19a45d9fd8fb14c535e091.png
+
+03. B41M1-c.png
+Question: Θέλεις να αντικαταστήσεις όλες τις εμφανίσεις του επωνύμου «Χιτζάμ» με «Χρήστου». Τι χρησιμοποιείς;
+Title: Find and Replace in Excel
+Source page: https://www.customguide.com/course/excel/find-and-replace-in-excel
+Source image: https://kimi-web-img.kimi.ai/img/www.customguide.com/09486716b0606fbea5b2cbe422326e9a5041cf41.png
+
+04. B41M1-d.png
+Question: Στα A1 και A2 γράφεις 100 και 90. Με AutoFill μέχρι το A5, ποια τιμή θα έχει το A5;
+Title: How to use AutoFill in Excel
+Source page: https://www.ablebits.com/office-addins-blog/autofill-excel/
+Source image: https://kimi-web-img.kimi.ai/img/cdn.ablebits.com/2943123ca349bccf17377b814e9422229390ebb0.png
+
+05. B41M1-e.png
+Question: Επιλέγεις το κελί C5 και μετά Freeze Panes. Τι σταθεροποιείται;
+Title: Freeze Panes in Excel
+Source page: https://www.educba.com/excel-freeze-panes/
+Source image: https://kimi-web-img.kimi.ai/img/cdn.educba.com/b9abb25c71e56fb8c25436bfb8bde0347d24e54d.png
+
+06. B41M1-f.png
+Question: Πώς δημιουργείς ανεξάρτητο αντίγραφο του φύλλου εργασίας 2015 αμέσως μετά από αυτό;
+Title: How to copy a sheet in Excel
+Source page: https://www.ablebits.com/office-addins-blog/copy-move-sheet-excel/
+Source image: https://kimi-web-img.kimi.ai/img/cdn.ablebits.com/17758653333ed08b00e28ba47f02f94f65c7ce7b.png
+
+07. B41M1-g.png
+Question: Ποιο μήνυμα προκαλεί ο τύπος =G5-Η5, όταν το Η έχει πληκτρολογηθεί ως ελληνικό γράμμα;
+Title: NAME Error in Excel
+Source page: https://trumpexcel.com/name-error-excel/
+Source image: https://kimi-web-img.kimi.ai/img/trumpexcel.com/7604286e952118a0e6592a6842576789bc30fa27.png
+
+08. B41M1-h.png
+Question: Ο τύπος =B6*$B$3 στο C6 αντιγράφεται στο C7. Ποια μορφή παίρνει;
+Title: Relative and absolute cell references
+Source page: https://www.ablebits.com/office-addins-blog/relative-absolute-reference-excel/
+Source image: https://kimi-web-img.kimi.ai/img/cdn.ablebits.com/27fc686b33f0805f3d2775ade78fff4d000e40e3.png
+
+09. B41M1-i.png
+Question: Ο μέσος όρος βρίσκεται στο B27. Πώς στρογγυλοποιείται χωρίς δεκαδικά ψηφία;
+Title: ROUND in Excel
+Source page: https://www.educba.com/round-in-excel/
+Source image: https://kimi-web-img.kimi.ai/img/cdn.educba.com/15b823bfd0f0e2a585e0268891f15b5441b81527.png
+
+10. B41M1-j.png
+Question: Ποια συνάρτηση μετρά μόνο τα κελιά με αριθμούς, αγνοώντας κείμενο και παύλες;
+Title: Excel COUNT and COUNTA Functions
+Source page: https://www.w3schools.com/excel/excel_counta.php
+Source image: https://kimi-web-img.kimi.ai/img/www.w3schools.com/082639ee8221572c239785a3b175f8a7a755d771.png
+
+11. B41M1-k.png
+Question: Ποιο Number Format εμφανίζει την τιμή 0,25 ως 25%;
+Title: How to show percentage in Excel
+Source page: https://www.ablebits.com/office-addins-blog/show-percentage-excel/
+Source image: https://kimi-web-img.kimi.ai/img/cdn.ablebits.com/8873f49ee3c60004d8efe4f0f41e825093d9ee3e.png
+
+12. B41M1-l.png
+Question: Τι κάνει το Wrap Text σε μακρύ κείμενο που δεν χωρά στο πλάτος ενός κελιού;
+Title: How to wrap text in Excel
+Source page: https://www.ablebits.com/office-addins-blog/wrap-text-excel/
+Source image: https://kimi-web-img.kimi.ai/img/cdn.ablebits.com/4aa7710f02532d0f6f480f0406e8a50604af46ef.png
+
+13. B41M1-m.png
+Question: Ποιος τύπος γραφήματος δείχνει καλύτερα την πορεία της μέσης βροχόπτωσης ανά έτος σε δέκα χρόνια;
+Title: How to make a line graph in Excel
+Source page: https://www.ablebits.com/office-addins-blog/make-line-graph-excel/
+Source image: https://kimi-web-img.kimi.ai/img/cdn.ablebits.com/f72a3f95dc04fe5aa7dfcd4be179f133f7c3a991.png
+
+14. B41M1-n.png
+Question: Ποιο στοιχείο γραφήματος εμφανίζει αριθμητικές τιμές πάνω ή μέσα στις στήλες και τα τμήματα πίτας;
+Title: Adding rich data labels to charts
+Source page: https://www.microsoft.com/en-us/copilot/blog/2013/06/21/adding-rich-data-labels-to-charts-in-excel-2013/
+Source image: https://kimi-web-img.kimi.ai/img/www.microsoft.com/6bba234a1c658f413795cbe98194e95ef8818dcc.jpg
+
+15. B41M1-o.png
+Question: Ποια ρύθμιση Scaling χρησιμοποιείς για να τυπωθεί ολόκληρο το Worksheet σε μία σελίδα;
+Title: Fit to one page in Excel
+Source page: https://support.microsoft.com/en-us/excel/fit-to-one-page-in-excel
+Source image: https://kimi-web-img.kimi.ai/img/support.microsoft.com/2001af5cdb2efa7496ebfe3db301f00504c2a4ae.png
+
+16. B41M1-p.png
+Question: Ποια ρύθμιση επαναλαμβάνει τις γραμμές 1 και 2 στην κορυφή κάθε εκτυπωμένης σελίδας;
+Title: Rows to repeat at top in Excel
+Source page: https://www.extendoffice.com/documents/excel/3393-excel-rows-to-repeat-at-top.html
+Source image: https://kimi-web-img.kimi.ai/img/cdn.extendoffice.com/10e95f5f79a3e0bdfd78e77d39d7da44ec2a001f.png
+
+17. B41M1-q.png
+Question: Σενάριο: Στο J6 υπολογίζεις I6×βάρος B6 + H6×βάρος B7 και αντιγράφεις ως J10. Ποιος τύπος είναι σωστός;
+Title: How to copy formula in Excel
+Source page: https://www.ablebits.com/office-addins-blog/copy-formula-excel/
+Source image: https://kimi-web-img.kimi.ai/img/cdn.ablebits.com/f009b1a0cc54a1a563ae5067ca350681e523df55.webp
+
+18. B41M1-r.png
+Question: Σενάριο: Στα B3:B22 υπάρχουν αριθμοί και «-». Θέλεις πλήθος αριθμών και ΝΑΙ όταν B24>100000. Ποιο ζεύγος;
+Title: IF function in Excel
+Source page: https://www.ablebits.com/office-addins-blog/if-function-excel/
+Source image: https://kimi-web-img.kimi.ai/img/cdn.ablebits.com/c1bbcbdea8760c1020f047aee747a5ae79257e00.png
+
+19. B41M1-s.png
+Question: Σενάριο: B24=SUM(B3:B22) και N3=SUM(B3:M3). Αντιγράφονται σε C24 και N4. Ποιο ζεύγος προκύπτει;
+Title: Excel SUM formula to total columns and rows
+Source page: https://www.ablebits.com/office-addins-blog/excel-sum-formula-total-column-rows-cells/
+Source image: https://kimi-web-img.kimi.ai/img/cdn.ablebits.com/8457f512b29243287f5f2dd80ad12886255ac2bb.png
+
+20. B41M1-t.png
+Question: Σενάριο: Θέλεις μόνο A29:F60, δύο αντίγραφα, Gridlines, Row and column headings και επανάληψη γραμμής 1. Τι επιλέγεις;
+Title: How to Print Gridlines and Headings in Excel
+Source page: https://www.howtogeek.com/220645/how-to-print-the-gridlines-and-row-and-column-headings-in-excel/
+Source image: https://kimi-web-img.kimi.ai/img/static0.howtogeekimages.com/91cbcf6b7b500ea8f66bc0a39354fe5e8546e4e7.png
