@@ -1,0 +1,122 @@
+B4.1.M1–M16 Excel Revision Kahoot — Test 2 Image Sources
+20 images: B41M1-a.png through B41M1-t.png
+
+01. B41M1-a.png
+Question: Ποια οργάνωση μιας λίστας δεδομένων ακολουθεί καλές πρακτικές;
+Title: Excel Tables - Data Entry
+Source page: https://bettersolutions.com/excel/tables/database-data-entry-dialog-box.htm
+Source image: https://kimi-web-img.kimi.ai/img/bettersolutions.com/426f7c6c8ce7e490cd3d81df75a9c825256b528d.png
+
+02. B41M1-b.png
+Question: Πώς μεταβαίνεις απευθείας στο τελευταίο κελί XFD1048576;
+Title: GoTo Option in Excel
+Source page: https://excelchamps.com/keyboard-shortcuts/go-to/
+Source image: https://kimi-web-img.kimi.ai/img/excelchamps.com/ff30c82badffe1d2196951fb7e6ac10c314b2693.png
+
+03. B41M1-c.png
+Question: Πώς επιλέγεις ταυτόχρονα τα A22, C22 και D22;
+Title: Select Non-Adjacent Cells in Excel
+Source page: https://www.automateexcel.com/how-to/select-non-adjacent-cells-columns/
+Source image: https://kimi-web-img.kimi.ai/img/www.automateexcel.com/731101106f39dfb8c56fbe5f84343d29cf5cfd3e.png
+
+04. B41M1-d.png
+Question: Θέλεις το C2 να παραμείνει ανέπαφο και το ίδιο περιεχόμενο να εμφανιστεί στο B2. Τι κάνεις;
+Title: Move and Copy Cells in Excel
+Source page: https://www.scaler.com/topics/how-to-copy-paste-on-excel-how-to-move-cell-in-excel/
+Source image: https://kimi-web-img.kimi.ai/img/www.scaler.com/ff5870d4e4033ac868dd9380585a00d7506a8c30.webp
+
+05. B41M1-e.png
+Question: Ποια εντολή προσαρμόζει το πλάτος στήλης στο μεγαλύτερο περιεχόμενό της χωρίς περιττό κενό;
+Title: Autofit in Excel
+Source page: https://www.educba.com/autofit-in-excel/
+Source image: https://kimi-web-img.kimi.ai/img/cdn.educba.com/c6f20d9f5747f8926c6d53321fcd5af97532ffb6.png
+
+06. B41M1-f.png
+Question: Ποιο όνομα φύλλου εργασίας περιγράφει καλύτερα βαθμούς Πληροφορικής του 2026;
+Title: Rename worksheet tabs in Excel
+Source page: https://www.top-password.com/blog/rename-one-or-multiple-worksheet-tabs-in-excel/
+Source image: https://kimi-web-img.kimi.ai/img/www.top-password.com/fa0aa23e74b639b31a1f8ef0e95e0a58e6808ca7.png
+
+07. B41M1-g.png
+Question: Στο D4 πληκτρολογείς =B4+C4 και πατάς Enter. Τι βλέπεις στο κελί και στη Formula Bar;
+Title: Formula Bar
+Source page: https://howtoexcel.org/formula-bar/
+Source image: https://kimi-web-img.kimi.ai/img/howtoexcel.org/136f403c5bae0ddb1a6e179b83a092a3cc22675d.png
+
+08. B41M1-h.png
+Question: Στη μικτή αναφορά $B2, τι παραμένει σταθερό κατά την αντιγραφή τύπου;
+Title: Mixed Reference in Excel
+Source page: https://www.educba.com/mixed-reference-in-excel/
+Source image: https://kimi-web-img.kimi.ai/img/cdn.educba.com/ac5dd49707c0fb4644778261445e733be8c82e12.png
+
+09. B41M1-i.png
+Question: Ποιος τύπος βρίσκει τον μικρότερο αριθμό στην περιοχή C3:C22;
+Title: Using MIN and MAX Functions in Excel
+Source page: https://study.com/academy/lesson/using-the-min-and-max-functions-in-excel.html
+Source image: https://kimi-web-img.kimi.ai/img/study.com/dc75383f1915ff6da81d1d5ac13c9bd4ae17f949.jpg
+
+10. B41M1-j.png
+Question: Τι εμφανίζει ο τύπος =IF(B2>15;"ΝΑΙ";"ΟΧΙ") όταν το B2 περιέχει 15;
+Title: Excel IF function
+Source page: https://exceljet.net/functions/if-function
+Source image: https://kimi-web-img.kimi.ai/img/exceljet.net/afcafbb66eb930e39b66a7a396ebb2d5e5209840.png
+
+11. B41M1-k.png
+Question: Τι αντιγράφει το Format Painter από το κελί A1 στο A3;
+Title: Excel Format Painter
+Source page: https://www.ablebits.com/office-addins-blog/excel-format-painter-copy-formatting/
+Source image: https://kimi-web-img.kimi.ai/img/cdn.ablebits.com/ce6b5a1b5c59e7565bef4a4ef09c963c62828e4e.png
+
+12. B41M1-l.png
+Question: Ποια είναι η διαφορά των All Borders και Outside Borders στην περιοχή A5:E11;
+Title: How to create cell borders in Excel
+Source page: https://www.ablebits.com/office-addins-blog/create-border-excel/
+Source image: https://kimi-web-img.kimi.ai/img/cdn.ablebits.com/65d28b7aadc438af2683978293b5307dda8c90f1.png
+
+13. B41M1-m.png
+Question: Ποιο γράφημα ταιριάζει σε ποσοστά δημοσκόπησης που αθροίζουν 100%;
+Title: How to Make a 3D Pie Chart in Excel
+Source page: https://www.geeksforgeeks.org/excel/how-to-make-a-3d-pie-chart-in-excel/
+Source image: https://kimi-web-img.kimi.ai/img/media.geeksforgeeks.org/e12dd1b000eab9758f5dcb165d453ceb1f6b8893.png
+
+14. B41M1-n.png
+Question: Ποιο στοιχείο γραφήματος συνδέει χρώματα ή σύμβολα με τις σειρές δεδομένων και μπορεί να μετακινηθεί δεξιά;
+Title: How to Edit a Legend in Excel
+Source page: https://www.customguide.com/course/excel/how-to-edit-legend-in-excel
+Source image: https://kimi-web-img.kimi.ai/img/www.customguide.com/7a48213982740cb417bcc043cf8c570db6b154fe.png
+
+15. B41M1-o.png
+Question: Πού τοποθετείς File Name, Page Number of Pages και Sheet Name για εμφάνιση κάτω από κάθε σελίδα;
+Title: Microsoft Excel page numbers
+Source page: https://methodstudio.zohodesk.com/portal/en/kb/articles/microsoft-excel-how-to-insert-page-numbers
+Source image: https://kimi-web-img.kimi.ai/img/cdn.ablebits.com/42bf6dee0fb16db5a6ed0e614bc24f70761bb30c.png
+
+16. B41M1-p.png
+Question: Σε οριζόντια εκτύπωση θέλεις τις στήλες A:B να επαναλαμβάνονται σε κάθε σελίδα. Ποια ρύθμιση χρησιμοποιείς;
+Title: Repeat rows or columns on printed pages
+Source page: https://support.lesley.edu/support/solutions/articles/4000132131-how-to-repeat-specific-rows-or-columns-on-every-printed-page-in-excel
+Source image: https://kimi-web-img.kimi.ai/img/s3.amazonaws.com/78974ffc7692e03d5bd3974ee480fe5978241dd6.jpg
+
+17. B41M1-q.png
+Question: Σενάριο: Στο C4 υπάρχει =C2+$C$3. Ο τύπος αντιγράφεται στο B4. Ποια μορφή πρέπει να προκύψει;
+Title: How to copy formula in Excel
+Source page: https://www.ablebits.com/office-addins-blog/copy-formula-excel/
+Source image: https://kimi-web-img.kimi.ai/img/cdn.ablebits.com/f009b1a0cc54a1a563ae5067ca350681e523df55.webp
+
+18. B41M1-r.png
+Question: Σενάριο: Διαίρεση με μηδέν, αριθμητικός τύπος με κείμενο και διαγραμμένη αναφορά. Ποια σειρά σφαλμάτων αντιστοιχεί;
+Title: Excel error messages
+Source page: http://advanced-excel-solved.blogspot.com/2017/07/error-in-excel.html
+Source image: https://kimi-web-img.kimi.ai/img/blogger.googleusercontent.com/0a2c3140214e2e82a56cec82334270e53bcefe4b.png
+
+19. B41M1-s.png
+Question: Σενάριο: Για B3:M3 θέλεις σύνολο, μέγιστο, ελάχιστο, μέσο όρο και στρογγυλοποίηση του μέσου. Ποια σειρά συναρτήσεων;
+Title: Excel SUM formula
+Source page: https://www.ablebits.com/office-addins-blog/excel-sum-formula-total-column-rows-cells/
+Source image: https://kimi-web-img.kimi.ai/img/cdn.ablebits.com/8457f512b29243287f5f2dd80ad12886255ac2bb.png
+
+20. B41M1-t.png
+Question: Σενάριο: Θέλεις δημοσκόπηση 100% σε 3-D Pie, ποσοστά Outside End και εκτύπωση μόνο του γραφήματος. Τι επιλέγεις;
+Title: Print a chart
+Source page: https://support.microsoft.com/en-us/excel/print-a-chart
+Source image: https://kimi-web-img.kimi.ai/img/support.microsoft.com/4c92ce1298f7913f58d750a37b3695fa75088028.png
